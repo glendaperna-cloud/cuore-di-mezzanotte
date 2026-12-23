@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centrale Investigativa - Palazzo dei Priori</title>
+<style>
+:root{--wine:#641b3b;--dark:#24131d;--gold:#c8a64b;--paper:#f7f1e4;--olive:#73783c;--muted:#c6aeb2}
+*{box-sizing:border-box}
+body{margin:0;background:#21151d;color:var(--paper);font-family:Georgia,serif;line-height:1.5}
+header{padding:30px 18px 24px;text-align:center;background:linear-gradient(145deg,#42152a,#24131d);border-bottom:3px solid var(--gold)}
+header .symbol{font-size:30px;color:var(--gold)}
+h1{font-size:27px;letter-spacing:2px;margin:8px 0}
+header p{color:#e1cda8;margin:4px}
+main{max-width:950px;margin:auto;padding:16px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:#21151d;z-index:5}
+nav button{flex:none;border:1px solid var(--gold);background:#42152a;color:var(--paper);padding:10px 13px;border-radius:5px;font-family:inherit;font-size:14px}
+nav button.active{background:var(--gold);color:#24131d}
+section.page{display:none}section.page.active{display:block}
+h2{color:var(--gold);font-size:22px}h3{color:#e6c982;margin:0 0 8px}
+.card{background:#33212b;border:1px solid #79513f;border-radius:9px;padding:15px;margin:12px 0}
+.card small{color:#d5b9a2}
+.tag{display:inline-block;color:#24131d;background:var(--gold);padding:2px 8px;border-radius:3px;font-size:11px;margin-bottom:8px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;background:#f7f1e4;color:#291923;border:1px solid #a68b69;border-radius:5px;font:15px Georgia,serif}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:#e5d3b8;font-size:14px}
+button.action{background:var(--wine);color:white;border:1px solid var(--gold);padding:10px 14px;border-radius:5px;font:15px Georgia,serif;margin:4px 3px 4px 0}
+button.action.gold{background:var(--gold);color:#24131d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 5px;border:1px solid #80634d;text-align:left}
+th{background:#641b3b;color:white}.tablewrap{overflow-x:auto}
+.progress{height:8px;background:#57414a;border-radius:8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0}
+.muted{color:#c6aeb2;font-size:13px}.evidence{border-left:4px solid var(--gold)}
+.checkrow{display:flex;align-items:center;gap:8px}.checkrow input{width:auto;margin:0}
+footer{text-align:center;color:#b9a0a5;padding:30px 10px;font-size:12px}
+hr{border:0;border-top:1px solid #765449;margin:18px 0}.hidden{display:none!important}
+.media-box{border:1px dashed #b18b52;border-radius:7px;padding:12px;margin:12px 0;background:#291b24}
+.media-item{background:#241820;border:1px solid #765449;border-radius:7px;padding:10px;margin:10px 0}
+.media-item img,.media-item video{width:100%;max-height:420px;object-fit:contain;background:#100d10;border-radius:4px}
+.media-item audio{width:100%;margin:8px 0}
+.media-item .media-title{color:#e6c982;font-weight:bold}
+.media-actions{display:flex;flex-wrap:wrap;gap:5px}
+.notice{border-left:4px solid var(--gold);padding:12px;background:#291b24}
+@media(max-width:600px){main{padding:9px}header{padding:22px 12px}h1{font-size:22px}.card{padding:12px}table{font-size:12px}td,th{padding:5px}}
+@media print{body{background:white;color:black}.card{background:white;color:black;border:1px solid #999}nav,button,.media-box{display:none!important}section.page{display:block!important}}
+
+#loginGate{position:fixed;inset:0;z-index:1000;background:linear-gradient(145deg,#42152a,#170e14);display:flex;align-items:center;justify-content:center;padding:22px}
+.login-panel{width:100%;max-width:390px;background:#33212b;border:1px solid var(--gold);border-radius:12px;padding:26px 22px;text-align:center;box-shadow:0 12px 40px #0009}
+.login-panel .symbol{font-size:30px;color:var(--gold)}
+.login-panel h2{margin:8px 0;color:var(--gold)}
+.login-panel p{color:#e1cda8}
+#loginError{color:#ffb6b6;min-height:22px;font-size:13px}
+#appShell{display:none}
+</style>
+</head>
+<body>
+<div id="loginGate">
+ <form class="login-panel" onsubmit="return checkLogin(event)">
+  <div class="symbol">✦ ◉ ✦</div>
+  <h2>ACCESSO RISERVATO</h2>
+  <p> CENTRALE INVESTIGATIVA · PALAZZO DEI PRIORI </p>
+  <label for="loginUser">Nome investigatrice</label>
+  <input id="loginUser" autocomplete="username" placeholder="Nome utente" required>
+  <label for="loginPass">Parola d'accesso</label>
+  <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password" required>
+  <button class="action gold" type="submit">Entra nel fascicolo</button>
+  <div id="loginError" aria-live="polite"></div>
+  <p class="muted">Fascicolo riservato n. 023</p>
+ </form>
+</div>
+<div id="appShell">
+<header>
+ <div class="symbol">✦ ◉ ✦</div>
+ <h1>CENTRALE INVESTIGATIVA</h1>
+ <p>PALAZZO DEI PRIORI</p>
+ <p>FASCICOLO RISERVATO N. 023</p>
+ <p class="muted">Caso: La scomparsa del Cuore di Mezzanotte</p>
+</header>
+<main>
+<nav id="nav">
+ <button class="active" data-page="home">Home</button>
+ <button data-page="archive">Archivio prove</button>
+ <button data-page="register">Registro</button>
+ <button data-page="witness">Testimonianze</button>
+ <button data-page="symbols">Simboli</button>
+ <button data-page="notebook">Taccuino</button>
+ <button data-page="suspects">Sospettati</button>
+ <button data-page="theory">Conclusione</button>
+</nav>
+
+<section id="home" class="page active">
+ <h2>Benvenuta, investigatrice.</h2>
+ <div class="card"><span class="tag">MISSIONE PRINCIPALE</span><h3>Ricostruire la scomparsa</h3>
+ Il 30 novembre, alle 23:47, il Cuore di Mezzanotte è scomparso durante un blackout di tredici secondi.
+ <p>Il tuo compito è esaminare le prove, confrontare le testimonianze e scoprire che cosa è realmente accaduto.</p></div>
+ <div class="card"><h3>Avanzamento dell'indagine</h3><p id="count">0 prove esaminate</p><div class="progress"><span id="bar"></span></div><p class="muted">Le annotazioni vengono salvate automaticamente su questo dispositivo.</p></div>
+ <div class="card"><h3>Ultimo aggiornamento</h3><p>30 novembre – 1 dicembre</p><p class="muted">Il fascicolo contiene documenti, testimonianze, registrazioni e indizi da collegare.</p></div>
+ <div class="card"><h3>Regole dell'investigatrice</h3><ol><li>Non confondere un fatto con un'ipotesi.</li><li>Non fidarti delle apparenze.</li><li>Ogni dettaglio può essere importante.</li><li>Una testimonianza non è necessariamente una prova.</li></ol></div>
+ <div class="card"><span class="tag">COMUNICAZIONE RISERVATA</span><h3>La prossima fase: gli interrogatori</h3>
+ <p>Hai raccolto le prove, confrontato le testimonianze e formulato una tua ricostruzione. Hai individuato una persona che potrebbe essere coinvolta nella scomparsa del Cuore di Mezzanotte.</p>
+ <p><strong>Ma un sospetto non è una certezza.</strong> Non tutte le incongruenze indicano un colpevole e non tutte le persone che hanno nascosto qualcosa lo hanno fatto per nuocere.</p>
+ <p>Domani l'indagine entrerà in una nuova fase: potrai procedere con gli interrogatori, ascoltare direttamente le persone coinvolte e porre le domande che ritieni necessarie.</p>
+ <p>La tua ricostruzione potrebbe essere corretta… oppure potrebbe mancare ancora un pezzo fondamentale.</p>
+ <p><strong>Non fermarti alla prima spiegazione plausibile. Il fascicolo resta aperto.</strong></p>
+ <p class="muted">La verità non si trova soltanto osservando ciò che è accaduto, ma comprendendo perché qualcuno ha scelto di agire.</p></div>
+</section>
+
+<section id="archive" class="page"><h2>Archivio delle prove</h2><p class="muted">Apri le schede, esamina gli elementi e aggiungi fotografie, video o registrazioni audio. I materiali saranno visibili direttamente qui.</p><div id="evidenceList"></div></section>
+
+<section id="register" class="page">
+ <h2>Documento originale – Registro accessi</h2>
+ <div class="card"><span class="tag">30 NOVEMBRE</span><h3>Palazzo dei Priori</h3><p>Giorno della scomparsa del Cuore di Mezzanotte.</p><div class="tablewrap">
+ <h3>Accessi pomeridiani</h3><table><tr><th>Ora</th><th>Nome</th><th>Motivo</th></tr>
+ <tr><td>14:50</td><td>Cyborg</td><td>Verifiche tecniche agli impianti e all'illuminazione</td></tr>
+ <tr><td>15:20</td><td>Carlo Orsini</td><td>Si presenta come tecnico. Controllo collegamenti</td></tr>
+ <tr><td>16:40</td><td>Cesare Olivieri</td><td>Visitatore elegante. Chiede informazioni su alcune aree</td></tr>
+ <tr><td>17:35</td><td>Addetto alle pulizie</td><td>Incontra i tre uomini in momenti diversi</td></tr>
+ <tr><td>18:15</td><td>Corrado Odescalchi</td><td>Uomo trasandato. Tenta di accedere a un'area riservata</td></tr></table>
+ <h3 style="margin-top:20px">Accessi serali</h3><table><tr><th>Entrata</th><th>Nome</th><th>Uscita</th></tr>
+ <tr><td>22:02</td><td>Robin</td><td>—</td></tr><tr><td>22:08</td><td>Bibi</td><td>23:31</td></tr><tr><td>22:14</td><td>Stella</td><td>23:35</td></tr><tr><td>22:19</td><td>Corvina</td><td>23:38</td></tr><tr><td>22:24</td><td>Chandler Bing</td><td>23:20</td></tr><tr><td>22:29</td><td>Nick</td><td>23:26</td></tr><tr><td>22:34</td><td>Charlie</td><td>23:29</td></tr><tr><td>22:39</td><td>Tina – UNCHILD</td><td>23:37</td></tr><tr><td>22:44</td><td>Patrick Jane</td><td>23:40</td></tr><tr><td>22:49</td><td>Nana</td><td>23:42</td></tr><tr><td>22:54</td><td>Badtz-Maru</td><td>23:44</td></tr><tr><td>23:05</td><td>C.O.</td><td>—</td></tr></table></div></div>
+ <div class="card"><h3>Evento critico</h3><p><strong>23:47:00</strong> – Interruzione improvvisa dell'illuminazione.</p><p><strong>13 secondi</strong> – Durata del blackout.</p><p><strong>23:47:13</strong> – Ripristino dell'illuminazione.</p><p>Al ripristino: il cofanetto è ancora presente, ma il Cuore di Mezzanotte è scomparso.</p></div>
+ <div class="card"><h3>Anomalie nel registro delle uscite</h3><p>Due posizioni senza registrazione di uscita: Robin e C.O.</p><p class="muted">Questo dato, da solo, non dimostra chi abbia preso il Cuore.</p></div>
+ <div class="card"><h3>Consegna del cofanetto ad Aoi</h3><ul><li>00:05 – Aoi riceve in consegna il cofanetto.</li><li>00:15 – Nota diverse impronte digitali.</li><li>00:30 – Avvia il confronto con i registri.</li><li>Successivamente – Rileva impronte coincidenti attribuite a persone diverse.</li></ul></div>
+ <div class="card"><h3>Intervento dei fratelli Baudelaire – 1 dicembre</h3><p>Violet, Klaus e Sunny ricevono il materiale per avviare una ricostruzione indipendente.</p><p>Obiettivo: capire quante persone siano realmente entrate, ricostruire gli eventi e verificare se le tre identità pomeridiane appartengano alla stessa persona.</p></div>
+ <div class="card"><h3>Allega l'immagine originale del registro</h3><input type="file" id="registerImage" accept="image/*"><img id="registerPreview" style="width:100%;margin-top:10px;border-radius:5px" alt=""><p class="muted">La fotografia viene conservata nell'archivio del browser.</p></div>
+</section>
+
+<section id="witness" class="page"><h2>Archivio testimonianze</h2><p class="muted">Quattro deposizioni con osservazioni riservate di Patrick Jane. Puoi aggiungere anche gli eventuali file audio, video e immagini collegati a ogni testimonianza.</p><div id="witnessList"></div></section>
+
+<section id="symbols" class="page"><h2>Indizi ricorrenti</h2><div id="symbolList"></div>
+ <div class="card"><h3>Altri collegamenti da annotare</h3><label>Simbolo o sigla</label><input id="newSymbol" placeholder="Es. un nuovo simbolo..."><label>Dove è comparso?</label><textarea id="newSymbolWhere"></textarea><button class="action gold" onclick="addSymbol()">Aggiungi indizio</button></div>
+</section>
+
+<section id="notebook" class="page"><h2>Il mio taccuino investigativo</h2><div class="card">
+ <label>Le mie intuizioni</label><textarea data-save="intuizioni" placeholder="Scrivi qui tutto ciò che ti viene in mente..."></textarea>
+ <label>Le cose che non tornano</label><textarea data-save="contraddizioni" placeholder="Quali dettagli ti sembrano strani?"></textarea>
+ <label>Collegamenti tra le prove</label><textarea data-save="collegamenti" placeholder="Questa prova potrebbe essere collegata a..."></textarea>
+ <label>Domande ancora senza risposta</label><textarea data-save="domande" placeholder="Che cosa devo ancora scoprire?"></textarea></div>
+ <div class="card"><h3>Le qualità del Cuore</h3><p>Le prime qualità emerse:</p>
+ <div class="checkrow"><input type="checkbox" data-save-check="qualita1"> Coraggio</div><div class="checkrow"><input type="checkbox" data-save-check="qualita2"> Lealtà</div><div class="checkrow"><input type="checkbox" data-save-check="qualita3"> Responsabilità</div>
+ <label>Altre qualità scoperte</label><textarea data-save="altreQualita"></textarea><label>Chi potrebbe custodirle?</label><textarea data-save="custodi"></textarea></div>
+</section>
+
+<section id="suspects" class="page"><h2>Registro dei sospettati</h2><p class="muted">Non esistono colpevoli fino a quando le prove non sostengono una teoria.</p><div id="suspectList"></div>
+ <div class="card"><h3>Aggiungi un sospettato</h3><label>Nome o identità</label><input id="suspectName" placeholder="Nome..."><label>Possibile movente</label><textarea id="suspectMotive"></textarea><label>Elementi a favore o contro</label><textarea id="suspectEvidence"></textarea><button class="action gold" onclick="addSuspect()">Aggiungi al registro</button></div>
+</section>
+
+<section id="theory" class="page"><h2>La conclusione dell'investigatrice</h2><div class="card"><span class="tag">DOCUMENTO RISERVATO</span>
+ <label>Chi credo abbia organizzato tutto</label><input data-save="colpevole" placeholder="Scrivi il nome...">
+ <label>Qual era il suo piano?</label><textarea data-save="piano"></textarea>
+ <label>Quali prove sostengono la mia teoria?</label><textarea data-save="proveFinali"></textarea>
+ <label>Qual è il dettaglio decisivo?</label><textarea data-save="dettaglio"></textarea>
+ <label>Che cosa penso sia successo ai frammenti?</label><textarea data-save="frammentiFinali"></textarea>
+ <label>La mia spiegazione completa</label><textarea data-save="conclusione" style="min-height:160px"></textarea>
+ <button class="action gold" onclick="window.print()">Stampa la mia conclusione</button></div>
+</section>
+
+<div class="card"><h3>Gestione del fascicolo</h3><button class="action" onclick="exportData()">Esporta fascicolo e materiali</button><button class="action" onclick="document.getElementById('importFile').click()">Importa un salvataggio</button><input type="file" id="importFile" accept=".json" class="hidden"><p class="muted">Il backup include appunti e file multimediali. I video molto grandi possono generare un file di backup pesante. Conserva una copia in un luogo sicuro.</p></div>
+</main>
+<footer>ARCHIVIO RISERVATO · PALAZZO DEI PRIORI<br>✦ Ogni indizio ha una storia. Ogni storia lascia una traccia. ✦</footer>
+</div>
+
+<script>
+function checkLogin(event){
+ event.preventDefault();
+ const user=document.getElementById("loginUser").value.trim();
+ const pass=document.getElementById("loginPass").value;
+ if(user==="palazzo.priori" && pass==="13chiave*"){
+  sessionStorage.setItem("palazzo_priori_access","ok");
+  document.getElementById("loginGate").style.display="none";
+  document.getElementById("appShell").style.display="block";
+  return false;
+ }
+ document.getElementById("loginError").textContent="Credenziali non corrette. Riprova.";
+ document.getElementById("loginPass").value="";
+ return false;
+}
+if(sessionStorage.getItem("palazzo_priori_access")==="ok"){
+ document.getElementById("loginGate").style.display="none";
+ document.getElementById("appShell").style.display="block";
+}
+</script>
+
+<script>
+const KEY="palazzo_priori_case_023";
+let data={};try{data=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){data={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("La memoria del browser è piena. Esporta subito il fascicolo e rimuovi qualche file molto pesante.")}updateProgress()}
+function get(k){return data[k]??""}
+function set(k,v){data[k]=v;save()}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* Archivio locale IndexedDB per fotografie, audio e video */
+const DB_NAME="PalazzoPrioriMediaDB", STORE="media";
+let db;
+function openDB(){return new Promise((resolve,reject)=>{
+ const req=indexedDB.open(DB_NAME,1);
+ req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:"id"})};
+ req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error);
+})}
+function mediaTx(mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode);const store=tx.objectStore(STORE);let result;try{result=fn(store)}catch(e){reject(e);return}tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error)})}
+function putMedia(item){return mediaTx("readwrite",s=>s.put(item))}
+function getAllMedia(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function deleteMedia(id){return mediaTx("readwrite",s=>s.delete(id))}
+function uid(){return "m_"+Date.now()+"_"+Math.random().toString(36).slice(2,9)}
+function mediaType(file){if(file.type.startsWith("image/"))return "image";if(file.type.startsWith("video/"))return "video";if(file.type.startsWith("audio/"))return "audio";return null}
+function mediaMarkup(item){
+ const url=URL.createObjectURL(item.blob);let viewer="";
+ if(item.type==="image")viewer=`<img src="${url}" alt="${escapeHTML(item.name)}">`;
+ if(item.type==="video")viewer=`<video src="${url}" controls playsinline preload="metadata"></video>`;
+ if(item.type==="audio")viewer=`<audio src="${url}" controls preload="metadata"></audio>`;
+ return `<div class="media-item" data-media-id="${item.id}"><div class="media-title">${escapeHTML(item.title||item.name||"Materiale allegato")}</div>${viewer}<p class="muted">${escapeHTML(item.name||"")}</p><div class="media-actions"><button class="action" onclick="removeMedia('${item.id}')">Rimuovi</button></div></div>`;
+}
+async function renderMedia(targetId,owner){
+ const target=document.getElementById(targetId);if(!target)return;
+ const all=await getAllMedia();const items=all.filter(x=>x.owner===owner);
+ target.innerHTML=items.length?items.map(mediaMarkup).join(""):'<p class="muted">Nessun file multimediale caricato per questa scheda.</p>';
+}
+async function addMedia(owner,inputId,titleId){
+ const input=document.getElementById(inputId);const title=(document.getElementById(titleId)?.value||"").trim();
+ const files=[...input.files];if(!files.length)return alert("Seleziona prima uno o più file.");
+ for(const file of files){
+  const type=mediaType(file);if(!type){alert("Formato non riconosciuto: "+file.name);continue}
+  if(file.size>150*1024*1024){alert("Il file "+file.name+" supera 150 MB. Scegli un file più leggero.");continue}
+  await putMedia({id:uid(),owner,type,name:file.name,title:title||file.name,mime:file.type,blob:file.blob||file});
+ }
+ input.value="";if(document.getElementById(titleId))document.getElementById(titleId).value="";
+ await renderAllMediaFor(owner);
+}
+async function removeMedia(id){if(!confirm("Vuoi eliminare questo allegato?"))return;await deleteMedia(id);await refreshMediaViews()}
+async function renderAllMediaFor(owner){
+ const node=document.querySelector(`[data-media-list="${owner}"]`);if(node)await renderMedia(node.id,owner);
+}
+async function refreshMediaViews(){
+ for(const el of document.querySelectorAll("[data-media-list]"))await renderMedia(el.id,el.dataset.mediaList);
+}
+function mediaUploader(owner){
+ const safe=owner.replace(/[^a-zA-Z0-9_-]/g,"_"),input="file_"+safe,title="title_"+safe,list="list_"+safe;
+ return `<div class="media-box"><h3>Materiali multimediali</h3><p class="muted">Carica fotografie, registrazioni audio o video relativi a questa scheda. Potrai rivederli e riprodurli qui.</p><label>Titolo o descrizione del materiale</label><input id="${title}" placeholder="Es. fotografia del biglietto / registrazione..."><label>Seleziona foto, audio o video</label><input id="${input}" type="file" accept="image/*,audio/*,video/*" multiple><button class="action gold" onclick="addMedia('${owner}','${input}','${title}')">Aggiungi al fascicolo</button><div id="${list}" data-media-list="${owner}"><p class="muted">Caricamento...</p></div></div>`;
+}
+const evidence=[
+["01","Il blackout","30 novembre, ore 23:47. La corrente viene interrotta per tredici secondi. Il Cuore scompare, ma il cofanetto rimane.","Evento principale"],
+["02","Le quattro prove iniziali","Robin riferisce il ritrovamento di una chiave RAL, una moneta CENT, una piuma con K e un post-it con PER cancellato.","Reperti"],
+["03","L'incontro al Central Perk","Chandler nota Nick e Charlie mentre parlano. Sono preoccupati perché qualcuno vuole distruggere il Cuore.","Testimonianza"],
+["04","I diari di Nick e Charlie","Due pagine di diario raccontano la loro preoccupazione e il desiderio di proteggere il Cuore.","Documenti"],
+["05","La registrazione di Nick e Charlie","Una registrazione conserva la loro conversazione.","Audio"],
+["06","Il camerino RAL","La chiave apre un camerino del teatro delle UNCHILD, identificato dalla sigla RAL.","Luogo"],
+["07","I documenti nel camerino","Vengono trovati uno schema elettrico relativo al sabotaggio di Palazzo dei Priori, una mappa del teatro e una lista degli accessi consentiti in cui non compare C.O.","Documenti"],
+["08","L'appuntamento del 29 novembre","Le UNCHILD avevano un appuntamento importante con qualcuno il 29 novembre alle 18:30. È possibile che i documenti fossero stati trovati e condivisi con loro.","Appuntamento"],
+["09","Le tre identità pomeridiane","Bibi raccoglie tre testimonianze: tecnico, visitatore elegante e uomo trasandato che cerca di entrare in un'area riservata. Le visite avvengono tra il 28 e il 29 novembre. Emergono un tatuaggio sopra la scarpa, un leggero trascinamento del piede sinistro e una conoscenza del Palazzo.","Testimonianze"],
+["10","Il Cuore diviso in frammenti","Emergono informazioni secondo cui il Cuore è stato diviso in molte parti, chiamate frammenti. Restano da chiarire il motivo e le responsabilità.","Mistero"],
+["11","La promessa di Stella","Stella ha fatto una promessa che vuole mantenere. Il contenuto e il destinatario vanno ricostruiti.","Testimonianza"],
+["12","I file WhatsApp di Cyborg","Nel fascicolo sono presenti file WhatsApp di Cyborg. Il loro contenuto va esaminato.","File digitali"],
+["13","Le impronte digitali","Aoi trova diverse impronte sul cofanetto: un'impronta compare due volte, un'altra quattro volte. Alcune impronte attribuite a identità diverse coincidono.","Analisi"],
+["14","Le qualità del Cuore","Emergono le qualità di coraggio, lealtà e responsabilità.","Qualità"],
+["15","La piuma di Badtz-Maru","La piuma con la lettera K è stata lasciata da Badtz-Maru. Il significato della lettera e il motivo del gesto restano da chiarire.","Reperto"],
+["16","Un Cuore da Distruggere","Compare una canzone intitolata Un Cuore da Distruggere, collegata al tema della minaccia al Cuore.","Traccia audio"],
+["17","Le quattro testimonianze","Sono presenti le deposizioni di Corvina, Stella, Cyborg e Tina delle UNCHILD, con annotazioni investigative di Patrick Jane.","Testimonianze"],
+["18","Il registro dei fratelli Baudelaire","Violet, Klaus e Sunny ricostruiscono gli accessi, le uscite e le anomalie del 30 novembre.","Documento"],
+["19","Il simbolo dell'occhio","Un occhio compare su diversi bigliettini. Occorre confrontare le sue apparizioni.","Simbolo"],
+["20","La sigla V.F.D.","La sigla V.F.D. compare nel corso dell'indagine. Il suo significato è da scoprire.","Sigla"]
+];
+function renderEvidence(){
+ const el=document.getElementById("evidenceList");el.innerHTML="";
+ evidence.forEach((e,i)=>{
+  const owner="ev"+i,div=document.createElement("div");div.className="card evidence";
+  div.innerHTML=`<span class="tag">PROVA ${e[0]} · ${e[3]}</span><h3>${e[1]}</h3><p>${e[2]}</p>
+  <div class="checkrow"><input type="checkbox" id="done${i}" ${data["done"+i]?"checked":""}><label for="done${i}">Ho esaminato questa prova</label></div>
+  <label>Le mie osservazioni</label><textarea data-save="note${i}" placeholder="Che cosa noto? Che cosa non torna?"></textarea>
+  <label>Collegamenti con altre prove</label><textarea data-save="link${i}" placeholder="Questa prova è collegata a..."></textarea>
+  ${mediaUploader(owner)}`;
+  el.appendChild(div);
+  div.querySelector("#done"+i).onchange=e=>{data["done"+i]=e.target.checked;save()};
+ });
+ bindSavedFields();updateProgress();
+}
+const witnesses=[
+ ["Corvina (Raven)","Deposizione originale da consultare.","Patrick Jane: quali dettagli ricorda pur sostenendo di aver prestato poca attenzione?"],
+ ["Stella (Starfire)","Deposizione originale da consultare.","Patrick Jane: la sua sicurezza sulle luci e la sua promessa meritano attenzione?"],
+ ["Cyborg","Deposizione originale da consultare.","Patrick Jane: voce, passo trascinato e frammento nascosto sono elementi da verificare."],
+ ["Tina – UNCHILD","Deposizione originale da consultare.","Patrick Jane: quali dettagli conosce e come potrebbe averli appresi?"]
+];
+function renderWitness(){
+ const el=document.getElementById("witnessList");el.innerHTML="";
+ witnesses.forEach((w,i)=>{
+  const owner="wit"+i,div=document.createElement("div");div.className="card";
+  div.innerHTML=`<span class="tag">DEPOSIZIONE ${i+1}</span><h3>${w[0]}</h3>
+  <label>Testimonianza originale</label><textarea data-save="wit${i}" placeholder="${w[1]}"></textarea>
+  <label>Annotazioni di Patrick Jane</label><p class="muted">${w[2]}</p><textarea data-save="patrick${i}" placeholder="Annotazioni originali di Patrick Jane..."></textarea>
+  <label>La mia valutazione</label><textarea data-save="mywit${i}" placeholder="Sono d'accordo con Patrick? Perché?"></textarea>
+  ${mediaUploader(owner)}`;
+  el.appendChild(div);
+ });
+ bindSavedFields();
+}
+const symbols=[["Occhio","Compare su diversi bigliettini. Le apparizioni devono essere confrontate."],["V.F.D.","Sigla comparsa durante l'indagine. Significato ancora da scoprire."],["K","Lettera sulla piuma lasciata da Badtz-Maru."],["RAL","Sigla della chiave che apre il camerino delle UNCHILD."],["CENT","Scritta sulla moneta trovata a Palazzo."],["PER","Parola sul post-it, poi cancellata."],["13 secondi","Durata del blackout del 30 novembre."]];
+function renderSymbols(){
+ const el=document.getElementById("symbolList");el.innerHTML="";
+ symbols.concat(data.extraSymbols||[]).forEach((s,i)=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<h3>${escapeHTML(s[0])}</h3><p>${escapeHTML(s[1])}</p><label>Che significato potrebbe avere?</label><textarea data-save="symbolnote${i}" placeholder="Le mie ipotesi..."></textarea>`;
+  el.appendChild(d);
+ });bindSavedFields();
+}
+function renderSuspects(){
+ const el=document.getElementById("suspectList");el.innerHTML="";
+ (data.suspects||[]).forEach((s,i)=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<h3>${escapeHTML(s.name)}</h3><p><strong>Movente ipotizzato:</strong> ${escapeHTML(s.motive)}</p><p><strong>Elementi:</strong> ${escapeHTML(s.evidence)}</p>
+  <label>La mia valutazione</label><textarea data-save="suspectnote${i}" placeholder="La mia valutazione..."></textarea>`;
+  el.appendChild(d);
+ });bindSavedFields();
+}
+function addSuspect(){
+ const name=document.getElementById("suspectName").value.trim();if(!name)return alert("Inserisci un nome.");
+ data.suspects=data.suspects||[];data.suspects.push({name,motive:document.getElementById("suspectMotive").value,evidence:document.getElementById("suspectEvidence").value});
+ save();renderSuspects();document.getElementById("suspectName").value="";document.getElementById("suspectMotive").value="";document.getElementById("suspectEvidence").value="";
+}
+function addSymbol(){
+ const name=document.getElementById("newSymbol").value.trim();if(!name)return alert("Inserisci un simbolo.");
+ data.extraSymbols=data.extraSymbols||[];data.extraSymbols.push([name,document.getElementById("newSymbolWhere").value]);save();renderSymbols();document.getElementById("newSymbol").value="";document.getElementById("newSymbolWhere").value="";
+}
+function bindSavedFields(){
+ document.querySelectorAll("[data-save]").forEach(el=>{
+  const k=el.dataset.save;if(el.dataset.bound)return;el.dataset.bound="1";el.value=get(k);
+  el.addEventListener("input",()=>set(k,el.value));
+ });
+}
+function updateProgress(){
+ const n=evidence.filter((e,i)=>data["done"+i]).length;
+ document.getElementById("count").textContent=n+" prove esaminate su "+evidence.length;
+ document.getElementById("bar").style.width=(n/evidence.length*100)+"%";
+}
+async function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob)})}
+async function exportData(){
+ try{
+  const all=await getAllMedia(),packed=[];
+  for(const item of all)packed.push({id:item.id,owner:item.owner,type:item.type,name:item.name,title:item.title,mime:item.mime,data:await blobToDataURL(item.blob)});
+  const backup={version:2,created:new Date().toISOString(),notes:data,media:packed};
+  const blob=new Blob([JSON.stringify(backup)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="fascicolo-castalia-completo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }catch(e){alert("Non è stato possibile creare il backup. Potrebbe esserci un file troppo grande: prova a esportare gli appunti e i media separatamente.");}
+}
+async function importBackup(file){
+ const parsed=JSON.parse(await file.text());
+ if(parsed.version===2&&parsed.notes){
+  data=parsed.notes;save();
+  for(const item of (parsed.media||[])){
+   const res=await fetch(item.data),blob=await res.blob();
+   await putMedia({...item,blob});delete item.data;
+  }
+ }else{data=parsed;save()}
+ location.reload();
+}
+document.getElementById("importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{await importBackup(file)}catch(err){alert("File di salvataggio non valido o troppo grande.")}
+};
+document.getElementById("registerImage").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{data.registerImage=reader.result;save();showRegisterImage()};reader.readAsDataURL(file);
+};
+function showRegisterImage(){if(data.registerImage)document.getElementById("registerPreview").src=data.registerImage}
+document.querySelectorAll("nav button").forEach(btn=>{btn.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll("section.page").forEach(s=>s.classList.remove("active"));
+ btn.classList.add("active");document.getElementById(btn.dataset.page).classList.add("active");window.scrollTo(0,0);
+}});
+async function init(){
+ await openDB();
+ document.querySelectorAll("[data-save]").forEach(el=>{el.value=get(el.dataset.save)});
+ document.querySelectorAll("[data-save-check]").forEach(el=>{el.checked=!!data[el.dataset.saveCheck];el.addEventListener("change",()=>{data[el.dataset.saveCheck]=el.checked;save()})});
+ renderEvidence();renderWitness();renderSymbols();renderSuspects();showRegisterImage();await refreshMediaViews();
+}
+init().catch(e=>alert("Impossibile inizializzare l'archivio multimediale in questo browser. Prova con Safari aggiornato o Chrome."));
+</script>
+</body>
+</html>
